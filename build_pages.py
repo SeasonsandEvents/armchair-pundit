@@ -57,12 +57,21 @@ def page_title(p):
     s = season_of(p)
     if s:
         return f"{s} Football Crossword: England's Top Flight"
-    return f"{p['title']}: Golf Crossword"
+    return {"cricket": f"{p['title']}: Ashes Cricket Crossword",
+            "darts": f"{p['title']}: Darts Crossword",
+            "racing": f"{p['title']}: Horse Racing Crossword"}.get(p["kind"], f"{p['title']}: Golf Crossword")
+
+
+KIND_WORD = {"cricket": "cricket", "darts": "darts", "racing": "horse racing", "golf": "golf"}
+KIND_ABOUT = {"cricket": "Captains, grounds, runs and wickets from the series",
+              "darts": "World champions, finals, venues and nine-darters",
+              "racing": "Winners, jockeys and trainers of the big races",
+              "golf": "Champions, venues and moments from the majors"}
 
 
 def heading(p):
     s = season_of(p)
-    return f"The {s} season crossword" if s else f"{p['title']}: a golf crossword"
+    return f"The {s} season crossword" if s else f"{p['title']}: a {KIND_WORD.get(p['kind'], 'golf')} crossword"
 
 
 def description(p):
@@ -71,8 +80,8 @@ def description(p):
     if s:
         return (f"A free {n}-clue crossword on the {s} season in England's top flight: "
                 f"managers, players, cup finals and awards. Play online, no sign-up.")
-    return (f"A free {n}-clue golf crossword: {p['title']}. "
-            f"Champions, venues and moments from the majors. Play online, no sign-up.")
+    return (f"A free {n}-clue {KIND_WORD.get(p['kind'], 'golf')} crossword: {p['title']}. "
+            f"{KIND_ABOUT.get(p['kind'], KIND_ABOUT['golf'])}. Play online, no sign-up.")
 
 
 def intro(p):
@@ -82,7 +91,10 @@ def intro(p):
         about = (f"How well do you remember the {s} season? {n} clues on the managers, "
                  f"players, results and awards from England's top flight that year.")
     else:
-        about = f"{n} clues on {p['title']}, from the champions to the courses they won on."
+        about = {"cricket": f"{n} clues on {p['title']}: the captains, grounds, runs and wickets.",
+                 "darts": f"{n} clues on {p['title']}: champions, finals and venues.",
+                 "racing": f"{n} clues on {p['title']}: the winners, jockeys and trainers."}.get(
+            p["kind"], f"{n} clues on {p['title']}, from the champions to the courses they won on.")
     return (f'<p class="intro">{html.escape(about)} Fill it in below, check as you go, '
             f'and reveal a letter if you are stuck. A new crossword goes up every day: '
             f'<a href="/">play today\'s</a> or <a href="/puzzles/">browse every puzzle</a>.</p>')
@@ -194,15 +206,23 @@ def season_key(p):
 
 football = sorted([(p, s) for p, s in zip(PUZZLES, SLUGS) if p["kind"] == "football"],
                   key=lambda x: season_key(x[0]))
-golf = [(p, s) for p, s in zip(PUZZLES, SLUGS) if p["kind"] != "football"]
+golf = [(p, s) for p, s in zip(PUZZLES, SLUGS) if p["kind"] == "golf"]
+
+
+def by_year(kind):
+    g = [(p, s) for p, s in zip(PUZZLES, SLUGS) if p["kind"] == kind]
+    return sorted(g, key=lambda x: re.search(r"\d{4}", x[0]["title"]).group(0))
+
+
+cricket, darts, racing = by_year("cricket"), by_year("darts"), by_year("racing")
 
 
 def items(group, label):
     return "".join(f'<li><a href="/puzzles/{s}/">{html.escape(label(p))}</a></li>' for p, s in group)
 
 
-arch_desc = ("Every free crossword from Injury Time Puzzles: a crossword for each season of "
-             "England's top flight since 1992–93, plus golf's majors. Play any of them online.")
+arch_desc = ("Every free crossword from Injury Time Puzzles: football season by season, Ashes cricket, "
+             "darts, horse racing and golf's majors. Play any of them online.")
 archive = f"""<!doctype html>
 <html lang="en-GB">
 <head>
@@ -214,7 +234,7 @@ archive = f"""<!doctype html>
 <meta property="og:title" content="Every crossword | Injury Time Puzzles">
 <meta property="og:description" content="{html.escape(arch_desc)}">
 <meta property="og:image" content="{SITE}/pins/daily.png">
-<title>Football and Golf Crosswords, Season by Season</title>
+<title>Free Sports Crosswords: Football, Cricket, Darts, Racing and Golf</title>
 {fonts}
 {style}
 <style>.arch h2{{font-family:var(--display);font-weight:500;font-size:22px;margin:22px 0 8px}}
@@ -231,6 +251,12 @@ archive = f"""<!doctype html>
     <a href="/football-general-knowledge-quiz/">football general knowledge quiz</a> with 30 questions and answers.</p>
     <h2>England's top flight, season by season</h2>
     <ul>{items(football, lambda p: season_of(p) + " season")}</ul>
+    <h2>Cricket: England v Australia, series by series</h2>
+    <ul>{items(cricket, lambda p: p["title"].split(", ")[-1] + " series")}</ul>
+    <h2>Darts, year by year</h2>
+    <ul>{items(darts, lambda p: p["title"].split(", ")[-1])}</ul>
+    <h2>Horse racing: the big races, year by year</h2>
+    <ul>{items(racing, lambda p: p["title"].split(", ")[-1])}</ul>
     <h2>Golf</h2>
     <ul>{items(golf, lambda p: p["title"])}</ul>
   </main>
@@ -269,6 +295,10 @@ import quiz_page
 urls = [(f"{SITE}/", "daily"), (f"{SITE}/puzzles/", "weekly"),
         (f"{SITE}/{quiz_page.SLUG}/", "monthly")] + \
        [(f"{SITE}/puzzles/{s}/", "monthly") for s in SLUGS]
+_have = {u for u, _ in urls}
+_old = (ROOT / "sitemap.xml").read_text(encoding="utf-8") if (ROOT / "sitemap.xml").exists() else ""
+urls += [(u, "monthly") for u in re.findall(r"<loc>([^<]+)</loc>", _old)
+         if u not in _have and "/puzzles/" not in u]
 sm = ['<?xml version="1.0" encoding="UTF-8"?>',
       '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
 for u, f in urls:

@@ -131,10 +131,12 @@ for meta, p in zip(INDEX, PUZZLES):
     if m:
         kicker, headline = "Football crossword", f"How well do you remember {m.group(1)}?"
     else:
-        kicker, headline = "Golf crossword", p["title"]
+        kicker = {"cricket": "Cricket crossword", "darts": "Darts crossword",
+                  "racing": "Horse racing crossword"}.get(p["kind"], "Golf crossword")
+        headline = p["title"]
     pin(p, kicker, headline, first_clue(p), OUT / f"{meta['slug']}.png")
 
 # generic image for the home page and archive
-pin(PUZZLES[1], "Football and golf", "A free sports crossword every day",
+pin(PUZZLES[1], "Football, cricket, darts, racing", "A free sports crossword every day",
     "Twelve clues, one grid, a fresh puzzle every morning.", OUT / "daily.png")
 print(f"{len(INDEX) + 1} pin images in {OUT}")
