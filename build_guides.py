@@ -8,7 +8,7 @@ truth for which venues are in each book) and writes:
   - the three hub pages, now listing every venue by name
   - /golf/scotland/, /golf/ireland/, /golf/portugal/
   - /fishing/scotland/, /fishing/ireland/
-  - /cricket-grounds/
+  - /cricket-grounds/, /campsites/..., /whisky/... (guides_part2.py, from data/*.json)
 and adds any new URLs to sitemap.xml. Safe to run again.
 """
 import html
@@ -237,61 +237,8 @@ urls.append(roundup(
     book_box("fishing", "Every Irish water here, plus England, Scotland and Wales, in one A5 guide."),
     FISH_FOOT, ("/fishing/", "ALL FISHING REGIONS")))
 
-# --- cricket grounds ----------------------------------------------------------
-GROUNDS = [
-    ("England and Wales: the county grounds", [
-        ("Lord's", "Middlesex", "St John's Wood, London"),
-        ("The Oval", "Surrey", "Kennington, London"),
-        ("Edgbaston", "Warwickshire", "Birmingham"),
-        ("Old Trafford", "Lancashire", "Manchester"),
-        ("Headingley", "Yorkshire", "Leeds"),
-        ("Trent Bridge", "Nottinghamshire", "Nottingham"),
-        ("The Rose Bowl", "Hampshire", "West End, Southampton"),
-        ("Sophia Gardens", "Glamorgan", "Cardiff"),
-        ("Riverside Ground", "Durham", "Chester-le-Street"),
-        ("County Ground, Taunton", "Somerset", "Taunton"),
-        ("County Ground, Bristol", "Gloucestershire", "Bristol"),
-        ("County Ground, Hove", "Sussex", "Hove"),
-        ("St Lawrence Ground", "Kent", "Canterbury"),
-        ("County Ground, Chelmsford", "Essex", "Chelmsford"),
-        ("Grace Road", "Leicestershire", "Leicester"),
-        ("County Ground, Northampton", "Northamptonshire", "Northampton"),
-        ("County Ground, Derby", "Derbyshire", "Derby"),
-        ("New Road", "Worcestershire", "Worcester"),
-    ]),
-    ("Scotland and Ireland", [
-        ("The Grange", "Scotland", "Edinburgh"),
-        ("Malahide", "Ireland", "Malahide, County Dublin"),
-        ("Stormont", "Ireland", "Belfast"),
-        ("Bready", "Ireland", "Bready, County Tyrone"),
-    ]),
-]
-
-
-def ground_li(name, team, place):
-    q = quote_plus(f"{name}, {place}")
-    return (f'<li><b>{html.escape(name)}</b><span>{html.escape(team)} · {html.escape(place)}</span><br>'
-            f'<a class="stay" href="https://www.stay22.com/allez/roam?aid=injurytimepuzzles&amp;address={q}'
-            f'&amp;campaign=cricket-grounds" rel="sponsored noopener" target="_blank">Places to stay near this ground &rarr;</a></li>')
-
-
-body = ['<p class="intro">The home grounds of all eighteen first-class counties, where England play their Tests and '
-        'the county game is played, plus the main international grounds in Scotland and Ireland. Planning a day at a '
-        'Test or a few days following your county? Each ground links to places to stay nearby.</p>',
-        book_box("cricket", "Every ground in the UK and Ireland, with places to stay, in one A5 guide.")]
-for head, rows in GROUNDS:
-    body.append(f"<h2>{html.escape(head)}</h2><ul>{''.join(ground_li(*r) for r in rows)}</ul>")
-body.append('<p class="more">Fancy a quiz while you wait for play to start? Try a free <a href="/puzzles/cricket-england-v-australia-2005/">Ashes crossword</a>.</p>')
-urls.append(page(
-    "/cricket-grounds/",
-    "Cricket Grounds in England, Wales, Scotland and Ireland: Where to Stay",
-    "The cricket grounds of England and Wales, all eighteen county homes and the Test venues, plus Scotland and "
-    "Ireland, with places to stay near each ground.",
-    "Cricket grounds in the UK and Ireland",
-    "\n".join(body),
-    "<p>From <i>The Cricket Grounds Guide: UK and Ireland</i> by ITP. Ground names often change with sponsorship; we "
-    "use the names most fans know. Please check fixtures and tickets with the county before you travel. Not affiliated "
-    "with or endorsed by any county, board or hotel listed.</p>"))
+# --- cricket grounds, campsites, whisky (built from the book fact files in data/) ---
+exec((ROOT / "guides_part2.py").read_text(encoding="utf-8"))
 
 # --- sitemap ------------------------------------------------------------------
 sm_path = ROOT / "sitemap.xml"
