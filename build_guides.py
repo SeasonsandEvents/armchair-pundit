@@ -137,7 +137,7 @@ u, _, n_race = hub(
     '<p class="intro">All the racecourses in Great Britain, Northern Ireland and the Republic of Ireland, from Ascot, '
     'Cheltenham and York to Leopardstown, the Curragh and Galway. Pick a region to see a map of places to stay near '
     'each course, or scan the QR code at the start of each region in the book.</p>',
-    book_box("racing", "Getting there, the big meetings and where to stay, for every course in one A5 guide."),
+    book_box("racing", "Getting there and where to stay, for every course in one A5 guide."),
     RACE_FOOT)
 urls.append(u)
 
