@@ -363,6 +363,10 @@ parts = ['<p class="intro">Every whisky distillery in Scotland, Ireland, Wales a
          'welcomes visitors, region by region, with tours, prices and places to stay. Driving? Many distilleries '
          'offer a driver\'s dram to take home.</p>',
          book_box("whisky", "All the distilleries, with tours, getting there and where to stay, in one A5 guide."),
+         '<div class="book"><b>Keep a record of every visit</b><br>Our printable Whisky Distillery Passport has a page '
+         'for each distillery, to note the date, the dram and the verdict.<br><a class="buy" '
+         'href="https://www.etsy.com/uk/listing/4635308994/whisky-distillery-passport-uk-ireland" target="_blank" '
+         'rel="noopener">See the passport on Etsy</a></div>',
          f"<p><b>{len(WH)} distilleries</b> in {len(wh_hub)} regions.</p><ul>"]
 for slug, h1, rows in wh_hub:
     parts.append(f'<li><a href="/whisky/{slug}/"><b>{e(cap(h1))}</b></a><span>{len(rows)} distilleries</span>'
@@ -373,3 +377,49 @@ urls.append(page("/whisky/",
                  "Every whisky distillery you can visit in Scotland, Ireland, Wales and England, region by region: "
                  "Speyside, Islay, the Highlands and islands, with tours and where to stay.",
                  "Whisky distilleries to visit in the UK and Ireland", "\n".join(parts), WH_FOOT))
+
+# --- football grounds: the 92 -------------------------------------------------
+# Amazon ASIN goes here once the book is published; until then the page sells the Etsy tracker.
+FB_ASIN = ""
+ETSY_92 = "https://www.etsy.com/uk/listing/4635307326/the-92-football-grounds-tracker"
+FB = load("football_grounds.json")
+FB_FOOT = ("<p>From <i>The 92: A Football Grounds Guide for England and Wales</i> by ITP. Facts checked December 2026 for the 2026-27 season. "
+           "Ground names change with sponsorship and clubs move between divisions, so please check tickets and away "
+           "arrangements with the club before you travel. Not affiliated with or endorsed by any club, league or hotel "
+           "listed.</p>")
+
+
+def fb_li(g):
+    bits = [g["town"]]
+    if ok(g["opened"]):
+        bits.append(f'opened {g["opened"]}')
+    if ok(g["capacity"]):
+        bits.append(f'capacity {g["capacity"].replace("About ", "about ")}')
+    out = f'<li><b>{e(g["ground"])}</b><span>{e(g["club"])} · {e(" · ".join(bits))}</span>'
+    if ok(g["note"]):
+        out += f'<span class="names">{e(g["note"])}</span>'
+    return out + stay_link(f'{g["ground"]}, {g["town"]}', "football-grounds", "Places to stay near this ground") + "</li>"
+
+
+def fb_box():
+    out = ('<div class="book"><b>Ticking off the 92?</b><br>Our printable 92 Football Grounds Tracker has a page for '
+           'every ground, to log the date, the score and who you went with.<br>'
+           f'<a class="buy" href="{ETSY_92}" target="_blank" rel="noopener">See the tracker on Etsy</a></div>')
+    if FB_ASIN:
+        BOOKS["football"] = ("The 92: A Football Grounds Guide for England and Wales", FB_ASIN)
+        out = book_box("football", "Every ground, with getting there, away tickets and where to stay, in one A5 guide.") + out
+    return out
+
+
+parts = ['<p class="intro">All 92 grounds in the Premier League and the English Football League for the 2026-27 '
+         'season, division by division, with when each opened, its capacity and a link to places to stay nearby. '
+         'Doing the 92? Every one of them is here.</p>', fb_box(), "<p><b>92 grounds</b> on this page.</p>"]
+for lg in ["Premier League", "Championship", "League One", "League Two"]:
+    rows = sorted([g for g in FB if g["league"] == lg], key=lambda g: g["club"])
+    parts.append(f"<h2>{e(lg)}</h2><ul>" + "".join(fb_li(g) for g in rows) + "</ul>")
+assert len(FB) == 92
+urls.append(page("/football-grounds/",
+                 "Football Grounds Guide: All 92 Premier League and Football League Grounds",
+                 "A guide to all 92 football grounds in England and Wales for 2026-27, Premier League to League Two, "
+                 "with when each opened, capacity and places to stay nearby.",
+                 "The 92: every football ground in England and Wales", "\n".join(parts), FB_FOOT))
