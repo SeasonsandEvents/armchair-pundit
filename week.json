@@ -1,15 +1,15 @@
 {
- "week_of": "2026-12-07",
- "dates": "Monday 7 to Sunday 13 December 2026, plus what's coming next week",
+ "week_of": "2026-12-14",
+ "dates": "Monday 14 to Sunday 20 December 2026, plus what's coming next week",
  "items": [
   {
    "sport": "Darts",
-   "headline": "The World Championship starts on Friday 11 December at Alexandra Palace",
-   "detail": "Three weeks of darts, moving into the Great Hall for the first time, with a Christmas break from 24 to 27 December and the final on Sunday 3 January. Luke Littler is the defending champion.",
+   "headline": "World Championship rolls on at Alexandra Palace towards Christmas",
+   "detail": "128 players, all from the first round, in the Great Hall for the first time. Play runs up to the break from 24 to 27 December, and the final is on Sunday 3 January. Luke Littler is the defending champion.",
    "links": [
     {
-     "text": "Play a darts crossword: 2024",
-     "url": "/puzzles/darts-the-darts-year-2024/"
+     "text": "Play a darts crossword: 2026",
+     "url": "/puzzles/darts-the-darts-year-2026/"
     },
     {
      "text": "Darts Crosswords: The World Championship",
@@ -18,24 +18,9 @@
    ]
   },
   {
-   "sport": "Racing",
-   "headline": "Cheltenham's Christmas meeting, Friday 11 and Saturday 12 December",
-   "detail": "Two days of jump racing at the home of the Festival. Saturday's big handicap chase is traditionally the December Gold Cup.",
-   "links": [
-    {
-     "text": "Play a racing crossword: 2025",
-     "url": "/puzzles/racing-the-big-races-2025/"
-    },
-    {
-     "text": "Racecourse guide: where to stay",
-     "url": "/racing/"
-    }
-   ]
-  },
-  {
    "sport": "Snooker",
-   "headline": "Shoot Out this week, Scottish Open next",
-   "detail": "The Shoot Out runs from 9 to 12 December, then the Scottish Open comes to Meadowbank in Edinburgh from 14 to 20 December.",
+   "headline": "Scottish Open at Meadowbank, Edinburgh, Monday 14 to Sunday 20 December",
+   "detail": "64 players chase the Stephen Hendry Trophy and £100,000 for the winner. Chris Wakelin is the defending champion, and the final is on Sunday.",
    "links": [
     {
      "text": "Snooker Crosswords: The World Championship",
@@ -44,17 +29,32 @@
    ]
   },
   {
-   "sport": "Cricket",
-   "headline": "England's Test series in South Africa starts on 17 December",
-   "detail": "The first Test is at the Wanderers in Johannesburg from 17 to 21 December, with the Boxing Day Test at Centurion and the third Test at Newlands from 3 January.",
+   "sport": "Racing",
+   "headline": "Ascot's Christmas weekend and Haydock's Tommy Whittle Chase",
+   "detail": "Ascot races on Friday 18 and Saturday 19 December, its last meeting of the year. Haydock's Tommy Whittle Chase Day is also on Saturday 19th. Kempton's Boxing Day meeting follows on Saturday 26 December.",
    "links": [
     {
-     "text": "Play an Ashes crossword: 2005",
-     "url": "/puzzles/cricket-england-v-australia-2005/"
+     "text": "Play a racing crossword: 2026",
+     "url": "/puzzles/racing-the-big-races-2026/"
     },
     {
-     "text": "Cricket Crosswords: England v Australia",
-     "url": "https://www.amazon.co.uk/dp/B0HQ16BZQP?tag=dermcarm089-21"
+     "text": "Racecourse guide: where to stay",
+     "url": "/racing/"
+    }
+   ]
+  },
+  {
+   "sport": "Cricket",
+   "headline": "England's first Test in South Africa starts on Thursday 17 December",
+   "detail": "Five days at the Wanderers in Johannesburg, from 17 to 21 December. The Boxing Day Test is at Centurion and the third Test at Newlands, Cape Town, from 3 January.",
+   "links": [
+    {
+     "text": "Play an Ashes crossword: 2025-26",
+     "url": "/puzzles/cricket-england-v-australia-2025-26/"
+    },
+    {
+     "text": "Cricket Grounds Guide",
+     "url": "https://www.amazon.co.uk/dp/B0HV2D75W5?tag=dermcarm089-21"
     }
    ]
   }
