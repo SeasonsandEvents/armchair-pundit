@@ -1,37 +1,41 @@
 {
- "week_of": "2026-12-21",
- "dates": "Monday 21 to Sunday 27 December 2026, plus what's coming next week",
+ "week_of": "2026-12-28",
+ "dates": "Monday 28 December 2026 to Sunday 3 January 2027, plus what's coming next week",
  "items": [
   {
    "sport": "Darts",
-   "headline": "Three more days at Alexandra Palace, then back after Christmas",
-   "detail": "Round two runs from Monday 21 to Wednesday 23 December, at 12.30pm and 7pm each day. Gary Anderson plays Michael Smith on Tuesday evening. Round three starts on Sunday 27 December, and the final is on Sunday 3 January.",
+   "headline": "The World Championship reaches its final week at Alexandra Palace",
+   "detail": "Round three runs on Monday 28 and Tuesday 29 December, with round four on Wednesday 30th. The quarter-finals are on New Year's Day, the semi-finals on Saturday 2 January at 7.30pm and the final on Sunday 3 January at 8pm. The winner takes £1 million. Luke Littler is the defending champion, and Beau Greaves is still in after knocking out eighth seed James Wade.",
    "links": [
     {
      "text": "Play a darts crossword: 2026",
      "url": "/puzzles/darts-the-darts-year-2026/"
     },
     {
-     "text": "One Hundred and Eighty!",
-     "url": "https://www.amazon.co.uk/dp/B0HNMPK156?tag=dermcarm089-21"
+     "text": "Darts Crosswords",
+     "url": "https://www.amazon.co.uk/dp/B0HNMG9C3D?tag=dermcarm089-21"
     }
    ]
   },
   {
-   "sport": "Snooker",
-   "headline": "Wu Yize wins the Scottish Open",
-   "detail": "Wu beat Zhou Yuelong 9-3 in Sunday's final in Edinburgh to lift the Stephen Hendry Trophy and take the £100,000 top prize. The Masters is next month, from 10 to 17 January at Alexandra Palace.",
+   "sport": "Cricket",
+   "headline": "The Centurion Test is evenly poised, with Cape Town next",
+   "detail": "England lead the series 1-0. In the second Test at SuperSport Park, South Africa made 247 and England replied with 267, with 75 from Gus Atkinson. At the end of day two South Africa were 83 for 2, 63 ahead. The match runs until Wednesday 30 December. The third Test is at Newlands, Cape Town, from Sunday 3 January.",
    "links": [
     {
-     "text": "Snooker Crosswords: The World Championship",
-     "url": "https://www.amazon.co.uk/dp/B0HP82B1YW?tag=dermcarm089-21"
+     "text": "Cricket Grounds Guide",
+     "url": "https://www.amazon.co.uk/dp/B0HV2D75W5?tag=dermcarm089-21"
+    },
+    {
+     "text": "Play an Ashes crossword: 2025-26",
+     "url": "/puzzles/cricket-england-v-australia-2025-26/"
     }
    ]
   },
   {
    "sport": "Racing",
-   "headline": "King George VI Chase at Kempton on Boxing Day",
-   "detail": "The King George is on Saturday 26 December, on the same card as the Christmas Hurdle. Kempton's Kauto Star Novices' Chase follows on Sunday 27th. On Monday 28th it's the Welsh Grand National at Chepstow and the Savills Chase at Leopardstown.",
+   "headline": "The Welsh Grand National at Chepstow, and Leopardstown's big week",
+   "detail": "The Welsh Grand National is on Monday 28 December at 3pm, over 3m6½f, with 14 runners. The same afternoon the Savills Chase is at Leopardstown. On Tuesday 29th Newbury stages the Challow Novices' Hurdle, and Leopardstown has the December Hurdle.",
    "links": [
     {
      "text": "Play a racing crossword: 2026",
@@ -44,17 +48,17 @@
    ]
   },
   {
-   "sport": "Cricket",
-   "headline": "England go 1-0 up in South Africa, with the Boxing Day Test next",
-   "detail": "England won the first Test in Johannesburg by 218 runs. The second Test is at SuperSport Park, Centurion, from 26 to 30 December, starting at 8am UK time. The third is at Newlands, Cape Town, from 3 January.",
+   "sport": "Racing",
+   "headline": "New Year's Day racing at Cheltenham",
+   "detail": "Cheltenham opens 2027 on Friday 1 January with seven races, from 12.10pm to 3.35pm. The Relkeel Hurdle and the New Year's Day Handicap Chase are among them. Gates open at 10.30am.",
    "links": [
     {
-     "text": "Play an Ashes crossword: 2025-26",
-     "url": "/puzzles/cricket-england-v-australia-2025-26/"
+     "text": "Racecourse Guide",
+     "url": "https://www.amazon.co.uk/dp/B0HT9XGTL5?tag=dermcarm089-21"
     },
     {
-     "text": "Cricket Grounds Guide",
-     "url": "https://www.amazon.co.uk/dp/B0HV2D75W5?tag=dermcarm089-21"
+     "text": "Horse Racing Crosswords",
+     "url": "https://www.amazon.co.uk/dp/B0HQ15K7RP?tag=dermcarm089-21"
     }
    ]
   }
