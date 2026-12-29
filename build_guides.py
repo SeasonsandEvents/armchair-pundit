@@ -57,7 +57,7 @@ def page(path, title, desc, h1, body, footer, back=None):
             f'<link rel="icon" type="image/png" sizes="48x48" href="/icons/favicon-48.png">\n{STYLE}</head>\n')
     nav = f'<a href="{back[0]}">&larr; {back[1]}</a>' if back else '<a href="/">&larr; INJURY TIME PUZZLES</a>'
     out = (head + f'<body><header>{nav}<h1>{html.escape(h1)}</h1></header>\n<main>{body}</main>'
-           f'<footer>{footer}{AFFIL}</footer></body></html>\n')
+           f'<footer>{footer}{AFFIL}<p>As an Amazon Associate we earn from qualifying purchases.</p></footer></body></html>\n')
     dest = ROOT / path.strip("/") / "index.html"
     dest.parent.mkdir(parents=True, exist_ok=True)
     dest.write_text(out, encoding="utf-8")

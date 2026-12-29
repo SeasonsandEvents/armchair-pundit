@@ -380,7 +380,7 @@ urls.append(page("/whisky/",
 
 # --- football grounds: the 92 -------------------------------------------------
 # Amazon ASIN goes here once the book is published; until then the page sells the Etsy tracker.
-FB_ASIN = ""
+FB_ASIN = "B0HVXSQ6FC"
 ETSY_92 = "https://www.etsy.com/uk/listing/4635307326/the-92-football-grounds-tracker"
 FB = load("football_grounds.json")
 FB_FOOT = ("<p>From <i>The 92: A Football Grounds Guide for England and Wales</i> by ITP. Facts checked December 2026 for the 2026-27 season. "
